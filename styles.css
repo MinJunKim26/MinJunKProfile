@@ -193,6 +193,66 @@ tagline {
   font-size: 1rem;
 }
 
+.brand-section {
+  overflow: hidden;
+  padding: 48px 0 52px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.brand-heading h2 {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.brand-marquee {
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+.brand-track,
+.brand-logo-group {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+.brand-track {
+  animation: brand-scroll 60s linear infinite;
+}
+
+.brand-marquee:hover .brand-track {
+  animation-play-state: paused;
+}
+
+.brand-logo-group {
+  flex: 0 0 auto;
+  gap: 64px;
+  padding-right: 64px;
+}
+
+.brand-logo-group img {
+  display: block;
+  width: 120px;
+  height: 48px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+@keyframes brand-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .work-section {
   padding-top: 70px;
   padding-bottom: 70px;
@@ -691,8 +751,36 @@ contact-section > p:not(.eyebrow, .contact-note),
     min-height: 90px;
   }
 
+  .brand-section {
+    padding: 40px 0 44px;
+  }
+
+  .brand-logo-group {
+    gap: 44px;
+    padding-right: 44px;
+  }
+
+  .brand-logo-group img {
+    width: 100px;
+    height: 42px;
+  }
+
   .project-card {
     min-height: 260px;
     padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee {
+    overflow-x: auto;
+  }
+
+  .brand-track {
+    animation: none;
+  }
+
+  .brand-logo-group[aria-hidden="true"] {
+    display: none;
   }
 }
