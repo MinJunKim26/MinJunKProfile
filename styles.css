@@ -354,6 +354,15 @@ tagline {
   padding-top: 24px;
 }
 
+.gallery-brand-logo {
+  display: block;
+  width: min(100%, 150px);
+  height: 52px;
+  margin-bottom: 16px;
+  object-fit: contain;
+  object-position: left center;
+}
+
 .project-card.bmw-frieze-brand-card,
 .project-card.jlr-brand-card {
   position: relative;
